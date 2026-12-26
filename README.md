@@ -81,7 +81,7 @@ curl -X PATCH http://localhost:8080/api/submissions/1/grade \
 
 ## Тестирование
 
-Проект покрыт интеграционными тестами (`UserIT`, `CourseIT`, `EnrollmentIT`, `AssignmentIT`, `SubmissionIT`, `QuizIT`, `LazyLoadingIT`), выполняемыми на изолированном контейнере PostgreSQL 16 с помощью Testcontainers:
+Проект покрыт интеграционными тестами (`UserIT`, `CourseIT`, `EnrollmentIT`, `AssignmentIT`, `SubmissionIT`, `QuizIT`, `LazyLoadingIT`), модульным (`QuizSubmissionServiceTest`) выполняемыми на изолированном контейнере PostgreSQL 16 с помощью Testcontainers:
 
 ```bash
 mvn test
