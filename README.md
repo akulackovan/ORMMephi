@@ -115,7 +115,8 @@ mvn test
     └── java
         └── org
             └── orm_project
-                └── integration
+                ├── integration
+                └── unit
 
 ```
 
@@ -126,7 +127,7 @@ mvn test
   - `1:M` / `M:1` — `Category -> Course`, `Course -> Module -> Lesson -> Assignment`, `Quiz -> Question -> AnswerOption`, а также промежуточные сущности `Enrollment`, `Submission`, `QuizSubmission` и `CourseReview`.
   - `M:M` — `Course <-> Tag` через связующую таблицу `course_tag`.
 - Ленивая загрузка (`FetchType.LAZY`) и проблема `N+1`: все ассоциации настроены как ленивые (`open-in-view: false`). Для выборки связанных коллекций без `LazyInitializationException` используются JPQL-запросы с `JOIN FETCH` и транзакционные границы `@Transactional(readOnly = true)` с маппингом в DTO внутри сервисов. Поведение ленивой загрузки вне транзакции проверено в `LazyLoadingIT`.
-- Каскадные операции (`CascadeType` и `orphanRemoval`): каскадное удаление настроено для зависимых сущностей (`Course -> Module -> Lesson -> Assignment`, `Quiz -> Question -> AnswerOption`, `User -> Profile / Enrollment / Submission / QuizSubmission`). На связи `Course <-> Tag` и для курсов преподавателя (`User -> coursesTaught`) каскадное удаление отключе.
+- Каскадные операции (`CascadeType` и `orphanRemoval`): каскадное удаление настроено для зависимых сущностей (`Course -> Module -> Lesson -> Assignment`, `Quiz -> Question -> AnswerOption`, `User -> Profile / Enrollment / Submission / QuizSubmission`). На связи `Course <-> Tag` и для курсов преподавателя (`User -> coursesTaught`) каскадное удаление отключено.
 
 
 
